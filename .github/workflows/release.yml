@@ -31,7 +31,7 @@ jobs:
         with:
           version: 0.16.0
 
-      - uses: taiki-e/install-action@4cef1412cce204788f482e778a0b9187f9626a29 # v2
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
         with:
           tool: cargo-zigbuild,cargo-cyclonedx
 

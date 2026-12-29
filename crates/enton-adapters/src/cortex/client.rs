@@ -643,8 +643,31 @@ impl Cortex for OpenAiCortex {
 mod tests {
     use super::*;
     use enton_core::Reason;
-    use tokio::io::AsyncWriteExt;
-    use tokio::net::TcpListener;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::{TcpListener, TcpStream};
+
+    /// Read one whole request, as a real server does before it answers. A reply that
+    /// reaches the client before its request went out is a protocol error to hyper, and
+    /// closing with unread bytes resets the connection.
+    async fn read_request(socket: &mut TcpStream) {
+        let mut request = Vec::new();
+        let mut buffer = [0_u8; 1024];
+        loop {
+            if let Some(end) = request.windows(4).position(|bytes| bytes == b"\r\n\r\n") {
+                let head = String::from_utf8_lossy(&request[..end]).to_ascii_lowercase();
+                let body = head
+                    .lines()
+                    .find_map(|line| line.strip_prefix("content-length:"))
+                    .map_or(0, |length| length.trim().parse::<usize>().expect("length"));
+                if request.len() >= end + 4 + body {
+                    return;
+                }
+            }
+            let read = socket.read(&mut buffer).await.expect("read request");
+            assert!(read > 0, "client closed before sending its request");
+            request.extend_from_slice(&buffer[..read]);
+        }
+    }
 
     #[tokio::test]
     async fn first_token_timeout_triggers_on_hanging_headers() {
@@ -706,6 +729,7 @@ mod tests {
         // Spawn mock server that sends headers immediately, but no body chunks
         tokio::spawn(async move {
             if let Ok((mut socket, _)) = listener.accept().await {
+                read_request(&mut socket).await;
                 if let Err(_err) = socket
                     .write_all(b"HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n\r\n")
                     .await
@@ -891,6 +915,7 @@ mod tests {
 
         tokio::spawn(async move {
             if let Ok((mut socket, _)) = listener_a.accept().await {
+                read_request(&mut socket).await;
                 drop(
                     socket
                         .write_all(b"HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n\r\n")
@@ -940,6 +965,7 @@ mod tests {
 
         tokio::spawn(async move {
             if let Ok((mut socket, _)) = listener_b.accept().await {
+                read_request(&mut socket).await;
                 drop(
                     socket
                         .write_all(b"HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n\r\n")
@@ -991,6 +1017,7 @@ mod tests {
         // Server sends one sentence, then abruptly closes connection without data: [DONE]
         tokio::spawn(async move {
             if let Ok((mut socket, _)) = listener.accept().await {
+                read_request(&mut socket).await;
                 drop(
                     socket
                         .write_all(b"HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n\r\n")

@@ -26,7 +26,7 @@ shared-runtime = ["sherpa-onnx?/shared"]
 enton-core.workspace = true
 serde.workspace = true
 thiserror.workspace = true
-rusqlite = { version = "0.40", features = ["bundled"], optional = true }
+rusqlite = { version = "0.41", features = ["bundled"], optional = true }
 serde_json = { workspace = true, optional = true }
 tokio = { workspace = true, features = ["rt", "macros", "sync", "time"], optional = true }
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"], optional = true }

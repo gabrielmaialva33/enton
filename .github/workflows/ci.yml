@@ -59,7 +59,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: dtolnay/rust-toolchain@688313b0823df1393bcebb1b4add0438a6d36884 # 1.88.0
+      - uses: dtolnay/rust-toolchain@e7034d06f556bc56f6786eea364de027532b4da5 # 1.89.0
 
       # cpal needs ALSA headers for the audio/voice features.
       - name: Install ALSA headers
@@ -67,11 +67,13 @@ jobs:
 
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
 
+      # Name the toolchain: rust-toolchain.toml overrides the one the action sets as
+      # default, and a plain `cargo check` would test the pinned release instead.
       - name: Check (default features)
-        run: cargo check --workspace --all-targets
+        run: cargo +1.89.0 check --workspace --all-targets
 
       - name: Check (all features)
-        run: cargo check --workspace --all-targets --all-features
+        run: cargo +1.89.0 check --workspace --all-targets --all-features
 
   test:
     name: Test

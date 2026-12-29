@@ -109,3 +109,11 @@ cargo machete
 ```
 
 Changes remain in the existing working tree, without a commit or push. No running service or installed executable was replaced.
+
+## Follow-up: 2026-12-29
+
+Five advisories published after this audit matched the lockfile. Compatible updates cleared four: `serde_json` 1.0.157 (RUSTSEC-2026-0649, 0650, 0659) and `url` 2.5.9 (RUSTSEC-2026-0592).
+
+The fifth, RUSTSEC-2026-0459 (`libsqlite3-sys`, SQLite CVE-2026-119375), is fixed from `rusqlite` 0.41, which requires Rust 1.89. The owner approved raising the MSRV from 1.88 to 1.89, so the MSRV commands above now read `cargo +1.89.0 check`. The advisory ignore list remains empty.
+
+The CI MSRV job had been checking the pinned toolchain, because `rust-toolchain.toml` overrides the default the action sets. It now names 1.89.0 explicitly.

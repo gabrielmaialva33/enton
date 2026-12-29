@@ -10,7 +10,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/gabrielmaialva33/enton/ci.yml?style=for-the-badge&label=CI&logo=githubactions&logoColor=white)](https://github.com/gabrielmaialva33/enton/actions/workflows/ci.yml)
 [![Rust](https://img.shields.io/badge/Rust_2024-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![MSRV](https://img.shields.io/badge/MSRV-1.88-dea584?style=for-the-badge&logo=rust&logoColor=white)](./Cargo.toml)
+[![MSRV](https://img.shields.io/badge/MSRV-1.89-dea584?style=for-the-badge&logo=rust&logoColor=white)](./Cargo.toml)
 [![unsafe](https://img.shields.io/badge/unsafe-forbidden-991b1b?style=for-the-badge)](./Cargo.toml)
 [![Binary](https://img.shields.io/badge/core_binary-7.0_MiB-15803d?style=for-the-badge)](#build-profiles)
 [![Tests](https://img.shields.io/badge/tests-453_passing-00C853?style=for-the-badge)](./crates)
@@ -89,7 +89,7 @@ flowchart LR
 
 | Property | Value |
 |:---------|:------|
-| **Language** | Rust 2024 · MSRV 1.88 · `unsafe_code = "forbid"` |
+| **Language** | Rust 2024 · MSRV 1.89 · `unsafe_code = "forbid"` |
 | **Runtime** | tokio `current_thread`: one event loop, bounded channels |
 | **Crates** | 4: core, adapters, binary, E1 harness |
 | **Source** | 17,118 lines of code (tokei, including inline unit tests) + 5,581 lines of tests and examples |
@@ -168,7 +168,7 @@ including prehistory and feedback; it does not change scoring or establish physi
 
 | Tool | Version | Required |
 |:-----|:--------|:---------|
-| Rust | stable, `>= 1.88` | Yes, pinned by `rust-toolchain.toml` |
+| Rust | stable, `>= 1.89` | Yes, pinned by `rust-toolchain.toml` |
 | OpenAI-compatible LLM server | any | Yes (Ollama, llama.cpp, vLLM, etc.) |
 | ONNX models (`~/.cache/enton/models`) | see below | Only for `audio` / `voice` |
 | Audio devices (ALSA / PipeWire via cpal) | any | Only for `audio` / `voice` |
